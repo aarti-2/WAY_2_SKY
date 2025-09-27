@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Horizon - Your University Event Partner</title>
+    <link rel="icon" href="c:\Users\ANIKET SINGH\OneDrive\Desktop\final logo.jpeg" type="image/jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#102A43', // Dark, rich blue (University/Formal)
+                        'secondary-gold': '#F4D03F', // Bright, engaging gold (Energy)
+                        'light-bg': '#F0F4F8', // Very light gray-blue
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scroll behavior for smooth navigation */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Style for the fixed header */
+        #header.scrolled {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        /* Custom animation for hero image */
+        .hero-image {
+            background-image: url('https://img.freepik.com/free-photo/friends-enjoying-lively-discussion-welldecorated-space_24972-2884.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Subtle fade-in animation for hero text (New Animation) */
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-text {
+            animation: fadeInSlide 1s ease-out;
+        }
+    </style>
+</head>
+<body class="font-sans bg-light-bg text-primary-blue">
+
+    <header id="header" class="fixed top-0 left-0 w-full bg-white z-50 transition-shadow duration-300">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <a href="#hero" class="text-2xl font-bold text-primary-blue hover:text-secondary-gold transition duration-300">
+                Event<span class="text-secondary-gold">Horizon</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#services" class="text-lg font-medium hover:text-secondary-gold transition duration-200">Services</a>
+                <a href="#portfolio" class="text-lg font-medium hover:text-secondary-gold transition duration-200">Portfolio</a>
+                <a href="#about" class="text-lg font-medium hover:text-secondary-gold transition duration-200">About Us</a>
+                <a href="https://wa.me/917905804136?text=Hello%20there!" target="_blank">
+        Chat with us on WhatsApp
+    </a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-primary-blue hover:bg-light-bg transition duration-200">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-4 pt-2 pb-4 border-t border-light-bg">
+            <a href="#services" class="block py-2 text-primary-blue hover:text-secondary-gold border-b border-light-bg">Services</a>
+            <a href="#portfolio" class="block py-2 text-primary-blue hover:text-secondary-gold border-b border-light-bg">Portfolio</a>
+            <a href="#about" class="block py-2 text-primary-blue hover:text-secondary-gold border-b border-light-bg">About Us</a>
+            <a href="https://wa.me/917905804136?text=Hello%20there!" target="_blank">
+        Chat with us on WhatsApp
+    </a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="pt-20 bg-primary-blue text-white">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 items-center px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+                <div class="space-y-6 hero-text">
+                    <h1 class="text-5xl md:text-6xl font-extrabold leading-tight">
+                        Welcome to <span class="text-secondary-gold">EventHorizon</span>: Your University Event Partner.
+                    </h1>
+                    <p class="text-xl text-gray-300">
+                        We manage every detail, from massive **Hackathons** to vibrant **Garba Nights**, so your student body can focus on the fun.
+                    </p>
+                    <a href="#contact" class="inline-block px-8 py-4 text-lg font-bold bg-secondary-gold text-primary-blue rounded-xl hover:bg-yellow-400 transition duration-300 shadow-xl transform hover:scale-105">
+                        Plan a Campus Event
+                    </a>
+                </div>
+                <div class="hero-image h-64 md:h-96 rounded-xl shadow-2xl">
+                    </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-16 md:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-4">Our University Event Expertise</h2>
+                <p class="text-xl text-center text-gray-500 mb-12 max-w-2xl mx-auto">Seamless execution for academic, cultural, and competitive campus events.</p>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-light-bg p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-secondary-gold transform hover:scale-[1.03]">
+                        <svg class="w-12 h-12 text-secondary-gold mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.466 9.686 5 8.5 5c-2.071 0-4.01 1.057-4.993 2.502L.01 11.253l2.497 3.747C3.59 16.096 5.529 17 7.5 17c1.186 0 2.332-.466 3.5-1.253M12 6.253c1.168.787 2.314 1.253 3.5 1.253 2.071 0 4.01-1.057 4.993-2.502l2.497-3.747-2.497-3.747C20.49 1.057 18.551 0 16.5 0c-1.186 0-2.332.466-3.5 1.253"></path></svg>
+                        <h3 class="text-2xl font-semibold mb-3">Academic & Fairs</h3>
+                        <p class="text-gray-600">Handling thesis defenses, career expos, and guest lecture series. Maximizing professional impact.</p>
+                    </div>
+
+                    <div class="bg-light-bg p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-secondary-gold transform hover:scale-[1.03]">
+                        <svg class="w-12 h-12 text-secondary-gold mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3 .895 3 2s-1.343 2-3 2v5l-4-4 4-4v5zM12 18V8m0 10l-4-4 4-4 4 4z"></path></svg>
+                        <h3 class="text-2xl font-semibold mb-3">Cultural & Socials</h3>
+                        <p class="text-gray-600">Organizing festivals, dance nights (like Garba), music concerts, and large campus gatherings.</p>
+                    </div>
+
+                    <div class="bg-light-bg p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-secondary-gold transform hover:scale-[1.03]">
+                        <svg class="w-12 h-12 text-secondary-gold mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM12 11h.01"></path></svg>
+                        <h3 class="text-2xl font-semibold mb-3">Logistics & Permits</h3>
+                        <p class="text-gray-600">Navigating campus policies, securing venues, managing seating, and coordinating all student group needs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="py-16 md:py-24 bg-light-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-4">Campus Highlights</h2>
+                <p class="text-xl text-center text-gray-500 mb-12 max-w-2xl mx-auto">Successful events that energized the student community.</p>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="relative group overflow-hidden rounded-lg shadow-xl">
+                        <img src="https://www.hp.com/us-en/shop/app/assets/images/uploads/prod/5%20Best%20Coding%20Programs%20for%20Aspiring%20Programmers1650304687858345.jpg" alt="A busy hackathon event with students coding" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-primary-blue bg-opacity-60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
+                            <p class="text-white font-bold text-lg tracking-wider"><a href="hackathon2025.html" >Hackathon 2025</p></a>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-lg shadow-xl">
+                        <img src="https://www.cambridge.org/elt/blog/wp-content/uploads/2021/04/GettyImages-1047699430-e1618396179464.jpg" alt="A modern student project showcase" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-primary-blue bg-opacity-60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
+                            <p class="text-white font-bold text-lg tracking-wider"><a href="studentshowcase.html"> Student Showcase</a></p>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-lg shadow-xl">
+                        <img src="https://feeds.abplive.com/onecms/images/uploaded-images/2022/09/23/dfb687c31472dd42d5b54d653b8c1d881663924659326556_original.jpg" alt="A vibrant cultural Garba night dance event" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-primary-blue bg-opacity-60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
+                            <p class="text-white font-bold text-lg tracking-wider"><a href="garba.html"> Garba Night</a></p>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-lg shadow-xl">
+                        <img src="https://res-3.cloudinary.com/adiutor-co/image/upload/q_auto/v1/ghost-blog-images/istockphoto-1356636818-612x612--1-.jpg" alt="A spirited university club competition" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-primary-blue bg-opacity-60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
+                            <p class="text-white font-bold text-lg tracking-wider"><a href="clubwar.html">Club Wars</p></a> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-16 md:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h2 class="text-4xl font-bold">Empowering Student Life</h2>
+                    <p class="text-lg text-gray-600">
+                        EventHorizon is the dedicated event planning solution for university administrators, student clubs, and faculty. We streamline the often-complex process of campus event planning, securing permits, managing budgets, and coordinating vendors (AV, catering, security).
+                    </p>
+                    <p class="text-lg text-gray-600">
+                        Our approach is simple: we partner with your campus to ensure compliance and create safe, successful, and vibrant events that enhance the student experience.
+                    </p>
+                    <a href="#services" class="text-secondary-gold font-semibold flex items-center hover:text-yellow-600 transition duration-200">
+                        See Our Process
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+                <div class="bg-primary-blue p-8 rounded-xl shadow-2xl text-white">
+                    <h3 class="text-3xl font-bold mb-4 text-secondary-gold">Campus Impact</h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-5xl font-extrabold">100+</p>
+                            <p class="text-lg text-gray-300">University Events</p>
+                        </div>
+                        <div>
+                            <p class="text-5xl font-extrabold">99%</p>
+                            <p class="text-lg text-gray-300">On-Budget Delivery</p>
+                        </div>
+                        <div>
+                            <p class="text-5xl font-extrabold">8</p>
+                            <p class="text-lg text-gray-300">Years Serving Education</p>
+                        </div>
+                        <div>
+                            <p class="text-5xl font-extrabold">20+</p>
+                            <p class="text-lg text-gray-300">Clubs Supported</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-16 md:py-24 bg-light-bg">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-4">Book Your Campus Event</h2>
+                <p class="text-xl text-center text-gray-500 mb-12">Submit your event proposal, and let's get the planning process started.</p>
+
+                <div id="contact-message" class="hidden p-4 mb-4 text-center rounded-lg font-semibold bg-green-100 text-green-700">
+                    </div>
+
+                <form id="contact-form" class="bg-white p-8 md:p-10 rounded-xl shadow-2xl space-y-6">
+    <div>
+        <label for="name" class="block text-lg font-medium mb-2">Organizer/Club Name</label>
+        <input type="text" id="name" name="name" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-secondary-gold focus:border-secondary-gold transition duration-200">
+    </div>
+    <div>
+        <label for="email" class="block text-lg font-medium mb-2">University Email</label>
+        <input type="email" id="email" name="email" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-secondary-gold focus:border-secondary-gold transition duration-200">
+    </div>
+    <div>
+        <label for="event-type" class="block text-lg font-medium mb-2">Type of Campus Event</label>
+        <select id="event-type" name="event-type" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-secondary-gold focus:border-secondary-gold transition duration-200 bg-white">
+            <option value="">Select Event Type</option>
+            <option value="hackathon">Hackathon</option>
+            <option value="cultural">Cultural Festival (Garba/Concert)</option>
+            <option value="competition">Intra-Club Competition (Club Wars)</option>
+            <option value="academic">Academic/Career Fair</option>
+            <option value="other">Other</option>
+        </select>
+    </div>
+    <div>
+        <label for="details" class="block text-lg font-medium mb-2">Event Scope (Date, Estimated Attendance, Preferred Venue)</label>
+        <textarea id="details" name="details" rows="4" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-secondary-gold focus:border-secondary-gold transition duration-200"></textarea>
+    </div>
+    
+    <div class="space-y-4 pt-4 border-t border-gray-200">
+        <button type="button" id="generate-draft-button" class="w-full px-6 py-3 text-lg font-bold bg-secondary-gold text-primary-blue rounded-xl hover:bg-yellow-400 transition duration-300 shadow-lg flex items-center justify-center disabled:opacity-50" disabled>
+            <svg id="loading-spinner" class="animate-spin -ml-1 mr-3 h-5 w-5 text-primary-blue hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            ✨ Draft Promo Description
+        </button>
+        <div id="draft-output-container" class="hidden">
+            <label for="generated-draft" class="block text-lg font-medium mb-2">✨ Generated Promotional Draft (Copy & Edit):</label>
+            <textarea id="generated-draft" name="generated-draft" rows="5" class="w-full p-3 border border-gray-300 rounded-lg bg-gray-50 focus:ring-secondary-gold focus:border-secondary-gold transition duration-200"></textarea>
+        </div>
+    </div>
+    <!-- changed type to button so it doesn't submit -->
+    <button type="button" id="submit-button" class="w-full px-6 py-3 text-lg font-bold bg-primary-blue text-white rounded-xl hover:bg-opacity-90 transition duration-300 shadow-lg transform hover:scale-[1.01]">
+        Submit Proposal
+    </button>
+</form>
+
+<script>
+  document.getElementById('submit-button').addEventListener('click', function () {
+    // collect field values
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const eventType = document.getElementById('event-type').value.trim();
+    const details = document.getElementById('details').value.trim();
+
+    // your WhatsApp number (country code + number, no +)
+    const phoneNumber = '917905804136'; // <-- replace with your number
+
+    const message = `Organizer/Club: ${name}\nEmail: ${email}\nEvent Type: ${eventType}\nDetails: ${details}`;
+    const encodedMessage = encodeURIComponent(message);
+
+    // open WhatsApp
+    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+  });
+</script>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-primary-blue text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <h4 class="text-3xl font-bold text-secondary-gold">EventHorizon</h4>
+            <p>&copy; 2024 Event Horizon. All rights reserved.</p>
+            <div class="flex justify-center space-x-6 text-xl">
+                <a href="#" class="hover:text-secondary-gold transition duration-200">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.136-4 0v5.604h-3v-11h3v1.765c1.395-2.585 7-2.784 7 2.45v6.785z"/></svg>
+                </a>
+                <a href="#" class="hover:text-secondary-gold transition duration-200">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm6.066 9.645c-.177 1.708-.752 3.328-1.758 4.795-1.636 2.361-3.905 3.978-6.529 4.673-.424.113-.787-.229-.624-.658.113-.306.452-.619.644-.878.256-.341.38-.41.603-.497.359-.142.74-.239 1.121-.351.48-.142.923-.339 1.346-.578.435-.24.787-.53 1.082-.888.351-.435.53-.949.53-1.506 0-.895-.452-1.666-1.121-2.185-.712-.557-1.58-.87-2.56-.995-1.071-.132-2.142-.046-3.213.255-.787.215-1.574.529-2.285.995-.74.5-.787.424-1.056.126-.142-.142-.239-.306-.325-.497-.367-.787.113-1.636.87-2.091 1.764-1.082 3.861-1.387 5.76-.798 1.956.619 3.63 1.831 4.795 3.593z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        // --- Firebase Imports ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global variables for Gemini API
+        const apiKey = "";
+        const GEMINI_MODEL = "gemini-2.5-flash-preview-05-20";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+
+        // Firebase Initialization and Authentication
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db;
+        let auth;
+        let isFirebaseInitialized = false;
+
+        if (Object.keys(firebaseConfig).length > 0) {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                setLogLevel('Debug'); // Enable Firestore logging
+                
+                // Authenticate
+                if (initialAuthToken) {
+                    signInWithCustomToken(auth, initialAuthToken)
+                        .then(() => {
+                            console.log("Firebase: Signed in with custom token.");
+                            isFirebaseInitialized = true;
+                        })
+                        .catch((error) => {
+                            console.error("Firebase: Custom token sign-in failed. Falling back to anonymous.", error);
+                            signInAnonymously(auth)
+                                .then(() => isFirebaseInitialized = true)
+                                .catch(e => console.error("Firebase: Anonymous sign-in failed.", e));
+                        });
+                } else {
+                    signInAnonymously(auth)
+                        .then(() => {
+                            console.log("Firebase: Signed in anonymously.");
+                            isFirebaseInitialized = true;
+                        })
+                        .catch(e => console.error("Firebase: Anonymous sign-in failed.", e));
+                }
+            } catch (error) {
+                console.error("Firebase: Initialization failed.", error);
+            }
+        } else {
+            console.warn("Firebase configuration not found. Data submission will not be saved persistently.");
+        }
+
+
+        // Helper for exponential backoff fetch
+        async function exponentialBackoffFetch(url, options, maxRetries = 5, delay = 1000) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status === 429) { // Too Many Requests
+                        if (i < maxRetries - 1) {
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            delay *= 2; // Exponential backoff
+                            continue;
+                        } else {
+                            throw new Error("Max retries exceeded for API call.");
+                        }
+                    }
+                    if (!response.ok) {
+                        // Attempt to read error message if available, otherwise use status text
+                        const errorBody = await response.json().catch(() => ({}));
+                        const errorMessage = errorBody.error?.message || response.statusText;
+                        throw new Error(`API call failed with status ${response.status}: ${errorMessage}`);
+                    }
+                    return response;
+                } catch (error) {
+                    if (i === maxRetries - 1) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+
+        // IIFE for scope isolation
+        (function() {
+            // --- DOM Elements ---
+            const header = document.getElementById('header');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const contactForm = document.getElementById('contact-form');
+            const contactMessage = document.getElementById('contact-message');
+            // Gemini Feature Elements
+            const generateDraftButton = document.getElementById('generate-draft-button');
+            const eventTypeSelect = document.getElementById('event-type');
+            const detailsTextarea = document.getElementById('details');
+            const draftOutputContainer = document.getElementById('draft-output-container');
+            const generatedDraftTextarea = document.getElementById('generated-draft');
+            const loadingSpinner = document.getElementById('loading-spinner');
+            
+            // --- Functionality 1: Header Scroll Effect ---
+            const handleScroll = () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            };
+            window.addEventListener('scroll', handleScroll);
+            handleScroll(); // Initial check on load
+
+            // --- Functionality 2: Mobile Menu Toggle & Smooth Scroll ---
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+
+                    if (targetElement) {
+                        e.preventDefault();
+                        if (!mobileMenu.classList.contains('hidden')) {
+                             mobileMenu.classList.add('hidden');
+                        }
+                        
+                        window.scrollTo({
+                            top: targetElement.offsetTop - header.offsetHeight,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Helper function to display temporary messages
+            function displayMessage(message, className) {
+                contactMessage.className = `p-4 mb-4 text-center rounded-lg font-semibold ${className}`;
+                contactMessage.textContent = message;
+                contactMessage.classList.remove('hidden');
+
+                setTimeout(() => {
+                    contactMessage.classList.add('hidden');
+                }, 5000);
+            }
+            
+            // --- Functionality 3: Contact Form Submission Handler (NOW WITH FIRESTORE) ---
+            contactForm.addEventListener('submit', async (event) => {
+                event.preventDefault(); 
+
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const eventType = eventTypeSelect.value;
+                const details = detailsTextarea.value;
+                const generatedDraft = generatedDraftTextarea.value || 'None generated.';
+                const timestamp = new Date().toISOString();
+
+                if (!name || !email || !eventType || !details) {
+                    displayMessage('Please fill out all required fields.', 'bg-red-100 text-red-700');
+                    return;
+                }
+
+                // Log to console for debugging
+                console.log('Form Submitted (Attempting to save to Firestore):', { name, email, eventType, details, generatedDraft });
+
+
+                try {
+                    if (isFirebaseInitialized && db && auth.currentUser) {
+                        const proposalsRef = collection(db, `artifacts/${appId}/public/data/proposals`);
+                        
+                        const proposalData = {
+                            userId: auth.currentUser.uid,
+                            organizerName: name,
+                            organizerEmail: email,
+                            eventType: eventType,
+                            details: details,
+                            generatedDraft: generatedDraft,
+                            submissionDate: timestamp
+                        };
+
+                        await addDoc(proposalsRef, proposalData);
+                        console.log('Firestore: Proposal successfully saved.');
+
+                        displayMessage(
+                            `Thank you, ${name}! Your proposal for a ${eventType} event has been successfully submitted and saved to our records. We will contact you at ${email} within 24 hours.`,
+                            'bg-green-100 text-green-700'
+                        );
+
+                    } else {
+                        // Fallback message if Firebase isn't ready/configured
+                        displayMessage(
+                            `Thank you, ${name}! Your proposal has been noted (local only). Please check back later for full submission functionality.`,
+                            'bg-yellow-100 text-yellow-700'
+                        );
+                    }
+                } catch (error) {
+                    console.error("Firestore: Error submitting proposal:", error);
+                    displayMessage('Submission failed due to a database error. Please try again.', 'bg-red-100 text-red-700');
+                }
+                
+                // Clear the form and reset the UI regardless of save success
+                contactForm.reset();
+                generatedDraftTextarea.value = '';
+                draftOutputContainer.classList.add('hidden');
+                checkFormCompleteness();
+            });
+
+            // --- Functionality 4: Gemini API Integration for Drafting Description ---
+            
+            // Check input status to enable/disable the draft button
+            const checkFormCompleteness = () => {
+                const eventType = eventTypeSelect.value;
+                // Require at least 20 characters of details to ensure enough context for the LLM
+                const details = detailsTextarea.value.trim(); 
+                if (eventType && details.length > 20) {
+                    generateDraftButton.removeAttribute('disabled');
+                    generateDraftButton.classList.add('hover:scale-[1.03]');
+                } else {
+                    generateDraftButton.setAttribute('disabled', 'true');
+                    generateDraftButton.classList.remove('hover:scale-[1.03]');
+                }
+            }
+
+            eventTypeSelect.addEventListener('input', checkFormCompleteness);
+            detailsTextarea.addEventListener('input', checkFormCompleteness);
+            // Initial check
+            checkFormCompleteness();
+
+
+            generateDraftButton.addEventListener('click', async () => {
+                const eventType = eventTypeSelect.value;
+                const details = detailsTextarea.value.trim();
+                const eventTypeLabel = eventTypeSelect.options[eventTypeSelect.selectedIndex].text;
+
+                if (!eventType || !details) {
+                    displayMessage('Please select an event type and provide some details first!', 'bg-red-100 text-red-700');
+                    return;
+                }
+
+                // UI state change: loading
+                generateDraftButton.setAttribute('disabled', 'true');
+                loadingSpinner.classList.remove('hidden');
+                generateDraftButton.textContent = 'Generating Draft...';
+                draftOutputContainer.classList.add('hidden'); // Hide previous output while loading
+
+                const systemPrompt = `You are a creative, professional copywriter for a university event management company. Your task is to generate a concise, engaging promotional description (maximum 80 words) for a campus event based on the user input. The tone should be exciting and highly appealing to university students, encouraging sign-ups. DO NOT include any source citations or introductory phrases (like "Here is your draft" or "Based on your input").`;
+
+                const userQuery = `Event Type: ${eventTypeLabel}. Key Details: ${details}. Generate a short promotional description for this event.`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                };
+
+                try {
+                    const response = await exponentialBackoffFetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+                    const generatedText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                    if (generatedText) {
+                        generatedDraftTextarea.value = generatedText.trim();
+                        draftOutputContainer.classList.remove('hidden');
+                        displayMessage('✨ Promotional draft generated successfully! Review and submit.', 'bg-secondary-gold text-primary-blue');
+                    } else {
+                        throw new Error('LLM response was empty or malformed.');
+                    }
+
+                } catch (error) {
+                    console.error('Gemini API Error:', error);
+                    displayMessage('Failed to generate draft. Please check console for errors.', 'bg-red-100 text-red-700');
+                } finally {
+                    // UI state change: finished
+                    loadingSpinner.classList.add('hidden');
+                    generateDraftButton.textContent = '✨ Draft Promo Description';
+                    checkFormCompleteness(); // Re-enable based on form content
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

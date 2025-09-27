@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club wars 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f9fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 10%;
+            background: linear-gradient(90deg, #0f172a, #1e3a8a);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav h1 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+        /* Hero */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)),
+                url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #38bdf8;
+            color: white;
+            transition: .3s;
+        }
+
+        .btn-primary:hover {
+            background: #0284c7;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .cta h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        /* Sections */
+        section {
+            padding: 70px 10%;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 35px;
+            color: #0f172a;
+        }
+
+        /* Highlights */
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #0ea5e9;
+        }
+
+        /* Video Showcase */
+        .videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 220px;
+            border-radius: 12px;
+            border: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        iframe:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Sponsors */
+        .sponsors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .sponsor-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .sponsor-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .sponsor-card img {
+            max-width: 140px;
+            max-height: 80px;
+            object-fit: contain;
+        }
+
+        /* Venue */
+        .venue p {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .venue iframe {
+            width: 100%;
+            height: 350px;
+            border-radius: 12px;
+            border: none;
+        }
+
+        /* Registration Form */
+        .register-form {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .register-form input,
+        .register-form select,
+        .register-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+
+        .register-form button {
+            background: #38bdf8;
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .register-form button:hover {
+            background: #0284c7;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            background: #0f172a;
+            color: white;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        .footer-social a {
+            margin: 0 10px;
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: #60a5fa;
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .btn {
+                padding: 12px 22px;
+                font-size: 14px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <h1>Club War 2025</h1>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#highlights">Highlights</a></li>
+            <li><a href="#videos">Videos</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#sponsors">Sponsors</a></li>
+            <li><a href="#venue">Venue</a></li>
+            <li><a href="#register">Register</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>🎵 Club War 2025</h1>
+        <p>The Ultimate Battle of Music, Dance & Talent</p>
+        <a href="#register"><button class="btn btn-primary">Register Now</button></a>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Don't Miss Out!</h2>
+        <p>Register today to showcase your talent and win exciting prizes!</p>
+        <a href="#register"><button class="btn btn-primary">Register Now</button></a>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2>About the Event</h2>
+        <p style="max-width:800px;margin:auto;text-align:center;">
+            Club War 2025 is a thrilling inter-college competition featuring battles across music, dance, coding,
+            gaming, and
+            more.
+            This year, the spotlight is on the <strong>Music Club</strong>, setting the stage for unforgettable
+            performances.
+        </p>
+    </section>
+
+    <!-- Highlights -->
+    <section id="highlights">
+        <h2>Event Highlights</h2>
+        <div class="highlights">
+            <div class="card">
+                <h3>🎶 Music Battles</h3>
+                <p>Bands and solo artists face off in electrifying performances.</p>
+            </div>
+            <div class="card">
+                <h3>💃 Dance Showdowns</h3>
+                <p>Dance clubs show creativity, rhythm, and energy.</p>
+            </div>
+            <div class="card">
+                <h3>👨‍💻 Coding Challenges</h3>
+                <p>Coders solve problems under pressure.</p>
+            </div>
+            <div class="card">
+                <h3>🎮 E-Sports Arena</h3>
+                <p>Gamers fight it out in top trending games.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Showcase -->
+    <section id="videos">
+        <h2>Event Videos</h2>
+        <div class="videos">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/WwyeaVmB5uk?si=O6v-phpjTN2-JVoG"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery">
+            <img src="https://i.pinimg.com/236x/89/3f/46/893f46f71137d46e197b50205b76da2d.jpg" alt="Club War Music">
+            <img src="https://i.pinimg.com/736x/57/64/d3/5764d37e09a07b024613a05368a98738.jpg" alt="Club War Dance">
+            <img src="https://i.pinimg.com/1200x/2a/82/38/2a823876905bc94b8187e801294c5005.jpg" alt="Club War Coding">
+            <img src="https://news-cdn.moonbeam.co/Most-popular-digital-gaming-store-in-US-is-Amazon-says-Statista-App-Developer-Magazine_bs56f3ql.jpg"
+                alt="Club War Gaming">
+        </div>
+    </section>
+
+    <!-- Sponsors -->
+    <section id="sponsors">
+        <h2>Our Sponsors</h2>
+        <div class="sponsors">
+            <div class="sponsor-card"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg"
+                    alt="Microsoft"></div>
+            <div class="sponsor-card"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg"
+                    alt="Amazon"></div>
+            <div class="sponsor-card"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Google.png"
+                    alt="Google">
+            </div>
+        </div>
+    </section>
+
+    <!-- Venue -->
+    <section id="venue" class="venue">
+        <h2>Venue</h2>
+        <p>Lovely Professional University, Jalandhar, Punjab</p>
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3430.321059745984!2d75.70216447556573!3d31.25599277434009!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a5a8d9d3f1a4f%3A0x28b448b75d2c6ad6!2sLovely%20Professional%20University!5e0!3m2!1sen!2sin!4v1695134567890!5m2!1sen!2sin"
+            allowfullscreen></iframe>
+    </section>
+
+    <!-- Registration Page -->
+    <section id="register">
+        <h2>Register for Club War 2025</h2>
+        <form class="register-form" id="registerForm">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option>Music</option>
+                <option>Dance</option>
+                <option>Coding</option>
+                <option>Gaming</option>
+            </select>
+            <textarea name="message" rows="3" placeholder="Team name / Notes"></textarea>
+            <button type="submit">Submit Registration</button>
+        </form>
+
+        <script>
+            document.getElementById('registerForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const name = this.name.value;
+                const email = this.email.value;
+                const phone = this.phone.value;
+                const category = this.category.value;
+                const notes = this.message.value;
+
+                // your WhatsApp number in international format without + sign
+                const whatsappNumber = '7905804136';
+
+                // message to send
+                const text = `Hello, I want to register for Club War 2025.
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+Category: ${category}
+Notes: ${notes}`;
+
+                const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+                window.open(url, '_blank');
+            });
+        </script>
+
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Club War | Designed with 🎵 Passion</p>
+        <div class="footer-social">
+            <a href="#">🔗 Instagram</a>
+            <a href="#">🔗 Twitter</a>
+            <a href="#">🔗 Facebook</a>
+        </div>
+
+
+
+    </footer>
+
+    <!-- Background Music -->
+    <audio autoplay loop hidden>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+</body>
+
+</html>

@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Garba Night 2025 — Event Horizon</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Custom fonts/colors can be changed in tailwind config if you use it locally */
+    :root{
+      --primary:#102A43;
+      --accent:#F4D03F;
+      --muted:#64748b;
+    }
+
+    /* Hero animations */
+    .glow {
+      animation: glow 2.5s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0% { text-shadow: 0 0 6px rgba(244,208,63,0.2); transform: translateY(0); }
+      50% { text-shadow: 0 0 18px rgba(244,208,63,0.5); transform: translateY(-4px); }
+      100% { text-shadow: 0 0 6px rgba(244,208,63,0.2); transform: translateY(0); }
+    }
+
+    /* Floating dancers */
+    .float {
+      animation: floaty 6s ease-in-out infinite;
+    }
+    @keyframes floaty {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px) rotate(-2deg); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Staggered reveal utility */
+    .reveal { opacity:0; transform: translateY(12px); transition: all .6s cubic-bezier(.2,.9,.2,1); }
+    .reveal.visible { opacity:1; transform: translateY(0); }
+
+    /* Simple card glass */
+    .glass { background: linear-gradient(135deg, rgba(255,255,255,0.65), rgba(255,255,255,0.5)); backdrop-filter: blur(6px); }
+  </style>
+</head>
+<body class="font-sans antialiased bg-gradient-to-b from-white to-slate-50 text-slate-900">
+
+  <!-- NAV -->
+  <header class="fixed w-full z-40 bg-white/60 backdrop-blur-md shadow-sm">
+    <div class="max-w-6xl mx-auto flex items-center justify-between p-4">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-full bg-[var(--primary)] flex items-center justify-center text-white font-bold">EH</div>
+        <div>
+          <div class="font-bold">EventHorizon</div>
+          <div class="text-xs text-slate-500">Garba Night • 2025</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex gap-6 items-center text-sm">
+        <a href="#about" class="hover:text-[var(--accent)]">About</a>
+        <a href="#schedule" class="hover:text-[var(--accent)]">Schedule</a>
+        <a href="#performers" class="hover:text-[var(--accent)]">Performers</a>
+        <a href="#tickets" class="hover:text-[var(--accent)]">Tickets</a>
+        <a href="#register" class="bg-[var(--accent)] text-[var(--primary)] px-4 py-2 rounded-lg font-semibold shadow-sm hover:brightness-95">Register</a>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button id="mobile-btn" class="md:hidden p-2 rounded-md">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden p-4 border-t">
+      <a class="block py-1" href="#about">About</a>
+      <a class="block py-1" href="#schedule">Schedule</a>
+      <a class="block py-1" href="#performers">Performers</a>
+      <a class="block py-1" href="#tickets">Tickets</a>
+      <a class="block py-2 mt-2 bg-[var(--accent)] text-[var(--primary)] text-center rounded-lg">Register</a>
+    </div>
+  </header>
+
+  <main class="pt-20">
+    <!-- HERO -->
+    <section id="hero" class="relative overflow-hidden">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 items-center gap-8 px-6 py-20">
+        <div class="space-y-6">
+          <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
+            <span class="inline-block glow">Garba Night 2025</span>
+            <div class="text-xl mt-2 text-slate-600">A festival of rhythm, culture & community</div>
+          </h1>
+
+          <p class="text-lg text-slate-700 max-w-xl">
+            Join us for a vibrant night of Garba & Dandiya — traditional beats, live folk bands, food stalls, colorful attire, team competitions, and a spectacular light show. Invite friends, family, and the entire campus to dance the evening away.
+          </p>
+
+          <div class="flex flex-wrap gap-4 items-center">
+            <a href="#register" class="px-6 py-3 bg-[var(--accent)] text-[var(--primary)] font-bold rounded-lg shadow-lg hover:scale-[1.02] transition">Register Now</a>
+            <a href="#tickets" class="px-6 py-3 border border-slate-200 rounded-lg hover:bg-slate-50">See Tickets</a>
+            <div class="text-sm text-slate-500">Venue: <strong>University Central Lawn</strong></div>
+          </div>
+
+          <div class="mt-4 flex gap-4 items-center">
+            <!-- Countdown -->
+            <div class="bg-white glass p-3 rounded-lg shadow">
+              <div class="text-xs uppercase text-slate-400">Starts in</div>
+              <div id="countdown" class="text-2xl font-bold">Loading…</div>
+            </div>
+
+            <!-- Quick facts -->
+            <div class="bg-white glass p-3 rounded-lg shadow flex gap-4 items-center">
+              <div class="text-center">
+                <div class="text-2xl font-bold">~1000</div>
+                <div class="text-xs text-slate-500">Expected Guests</div>
+              </div>
+              <div class="border-l h-8"></div>
+              <div class="text-center">
+                <div class="text-2xl font-bold">5+</div>
+                <div class="text-xs text-slate-500">Live Acts</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- animated gallery / visual -->
+        <div class="relative">
+          <div class="rounded-2xl overflow-hidden shadow-2xl">
+            <img src="https://travel-blog.happyeasygo.com/wp-content/uploads/2024/10/Garba-Vadodra.png">
+          </div>
+
+          <!-- floating dancers -->
+          <div class="absolute -bottom-6 -right-6 w-36 h-36 rounded-full bg-[var(--accent)]/80 flex items-center justify-center shadow-lg transform rotate-6 float">
+            <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none" stroke="#102A43" stroke-width="1.5"><path d="M12 2l2 6h6l-5 4 2 6-5-4-5 4 2-6L4 8h6l2-6z"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="max-w-6xl mx-auto px-6 py-12">
+      <div class="grid md:grid-cols-3 gap-8 items-start">
+        <div class="md:col-span-2 space-y-4">
+          <h2 class="text-2xl font-bold">About Garba Night</h2>
+          <p class="text-slate-700">Garba Night 2025 celebrates community and culture with a joyful evening of dance, music, and food. Expect traditional Garba sets, Dandiya competitions, live folk fusion acts mixing modern beats with folk instruments, costume contests, and a special finale performance under lights.</p>
+
+          <h3 class="mt-6 font-semibold">Highlights</h3>
+          <ul class="list-disc list-inside text-slate-600 space-y-2">
+            <li>Traditional Garba & Dandiya sessions led by professional choreographers</li>
+            <li>Live folk-fusion band combining drums, dhol, and electronic layers</li>
+            <li>Team competitions with prizes (Best Dandiya Team, Best Costume)</li>
+            <li>Street-food alley & tea/coffee counters</li>
+            <li>Safe entry, on-site first aid, and trained volunteers to guide crowds</li>
+          </ul>
+        </div>
+
+        <aside class="bg-white rounded-xl p-6 shadow-lg glass">
+          <h4 class="font-semibold">Event Details</h4>
+          <dl class="mt-3 text-sm text-slate-600 space-y-2">
+            <div><dt class="font-medium">Date</dt><dd>Saturday — <strong id="event-date">November 8, 2025</strong></dd></div>
+            <div><dt class="font-medium">Time</dt><dd>7:00 PM — 11:30 PM (Doors open 6:15 PM)</dd></div>
+            <div><dt class="font-medium">Venue</dt><dd>University Central Lawn (Main Building landmark)</dd></div>
+            <div><dt class="font-medium">Entry</dt><dd>Tickets required. Students & faculty welcome.</dd></div>
+          </dl>
+
+          <a href="https://www.google.com/maps/search/?api=1&query=University+Central+Lawn" target="_blank" class="mt-4 inline-block w-full text-center px-3 py-2 bg-[var(--primary)] text-white rounded-lg">Open in Maps</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section id="schedule" class="bg-[var(--primary)] text-white py-12">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-2xl font-bold mb-6">Evening Schedule</h2>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="bg-white/10 p-4 rounded-lg reveal">
+            <div class="font-semibold">6:15 PM</div>
+            <div class="text-sm text-slate-200">Gates Open & Registration</div>
+          </div>
+
+          <div class="bg-white/10 p-4 rounded-lg reveal delay-1">
+            <div class="font-semibold">7:00 PM</div>
+            <div class="text-sm text-slate-200">Welcome & Warm-up Garba Set</div>
+          </div>
+
+          <div class="bg-white/10 p-4 rounded-lg reveal delay-2">
+            <div class="font-semibold">8:00 PM</div>
+            <div class="text-sm text-slate-200">Live Folk-Fusion Band</div>
+          </div>
+
+          <div class="bg-white/10 p-4 rounded-lg reveal delay-3">
+            <div class="font-semibold">9:00 PM</div>
+            <div class="text-sm text-slate-200">Dandiya Team Competition (Heats)</div>
+          </div>
+
+          <div class="bg-white/10 p-4 rounded-lg reveal delay-4">
+            <div class="font-semibold">10:00 PM</div>
+            <div class="text-sm text-slate-200">Light Show & Finale Garba</div>
+          </div>
+
+          <div class="bg-white/10 p-4 rounded-lg reveal delay-5">
+            <div class="font-semibold">10:45 PM</div>
+            <div class="text-sm text-slate-200">Prize Announcements & Closing</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERFORMERS -->
+    <section id="performers" class="max-w-6xl mx-auto px-6 py-12">
+      <h2 class="text-2xl font-bold mb-6">Performers & Hosts</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- card -->
+        <div class="bg-white rounded-xl shadow-lg p-4 reveal">
+          <h3 class="font-semibold"><img src="https://images.stockcake.com/public/5/8/0/580c43f1-1687-4768-af4c-aca8765b1ca8_large/live-band-performance-stockcake.jpg">Folk Fusion Collective</h3>
+          <p class="text-sm text-slate-600">Live band mixing dhol, tabla & synth.</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-4 reveal delay-1">
+          <h3 class="font-semibold"><img src="https://img.freepik.com/premium-photo/traditional-garba-dandiya-cultural-showcase_1274913-30978.jpg?semt=ais_hybrid&w=740&q=80">Nisha & Co. (Choreography)</h3>
+          <p class="text-sm text-slate-600">Lead choreographers & Garba trainers.</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-4 reveal delay-2">
+        
+          <h3 class="font-semibold"><img src="https://content.jdmagicbox.com/comp/haldwani/b4/9999p5946.5946.220502100723.w8b4/catalogue/-62xx9r64yt-250.jpg">DJ Rhythm (Dandiya Mix)</h3>
+          <p class="text-sm text-slate-600">High-energy Dandiya sets to keep you moving.</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-4 reveal delay-3">
+          <h3 class="font-semibold"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJjexEw5NfiOs41m6wnssvVOE2QoVc2MnBTHk6tedPCeIxkF6Io9dzSaDVRDh0MKXnUMk&usqp=CAU">University Cultural Club</h3>
+          <p class="text-sm text-slate-600">Hosts, judges & volunteers from the Cultural Club.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKETS -->
+    <section id="tickets" class="max-w-6xl mx-auto px-6 py-12">
+      <h2 class="text-2xl font-bold mb-6">Tickets</h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-xl shadow reveal">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-semibold">Student Ticket</h3>
+              <div class="text-sm text-slate-500">Valid student ID required</div>
+            </div>
+            <div class="text-2xl font-bold text-[var(--primary)]">₹50</div>
+          </div>
+          <p class="mt-3 text-sm text-slate-600">Access to all Garba sets. Food at special student counter.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow reveal delay-1">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-semibold">Regular Ticket</h3>
+              <div class="text-sm text-slate-500">Open to all</div>
+            </div>
+            <div class="text-2xl font-bold text-[var(--primary)]">₹150</div>
+          </div>
+          <p class="mt-3 text-sm text-slate-600">Includes entry & access to food stalls.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow reveal delay-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-semibold">VIP Group (Table)</h3>
+              <div class="text-sm text-slate-500">Reserved seating</div>
+            </div>
+            <div class="text-2xl font-bold text-[var(--primary)]">₹1000</div>
+          </div>
+          <p class="mt-3 text-sm text-slate-600">Reserved area, 4 complimentary soft drinks, priority entry.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER (Form) -->
+    <section id="register" class="bg-gradient-to-b from-white to-slate-50 py-12">
+      <div class="max-w-4xl mx-auto px-6">
+        <h2 class="text-2xl font-bold mb-4">Register for Garba Night</h2>
+        <p class="text-sm text-slate-600 mb-6">Fill the form below to reserve tickets. Registrations are stored securely for event management.</p>
+
+        <div id="form-message" class="hidden p-3 rounded-md text-center"></div>
+        <form id="garba-form" class="bg-white p-6 rounded-xl shadow space-y-4" onsubmit="redirectToWhatsApp(event)">
+  <div class="grid md:grid-cols-2 gap-4">
+    <input name="name" id="name" type="text" placeholder="Full name" required class="p-3 border rounded" />
+    <input name="email" id="email" type="email" placeholder="Email" required class="p-3 border rounded" />
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-4">
+    <input name="phone" id="phone" type="tel" placeholder="Phone number" required class="p-3 border rounded" />
+    <select name="ticketType" id="ticketType" required class="p-3 border rounded">
+      <option value="">Choose ticket type</option>
+      <option value="student">Student — ₹50</option>
+      <option value="regular">Regular — ₹150</option>
+      <option value="vip">VIP Table — ₹1000</option>
+    </select>
+  </div>
+
+  <div>
+    <label class="block text-sm text-slate-600 mb-2">Number of tickets</label>
+    <input name="tickets" id="tickets" type="number" min="1" value="1" required class="p-3 border rounded w-40" />
+  </div>
+
+  <div>
+    <label class="block text-sm text-slate-600 mb-2">Notes (team names, accessibility, food preference)</label>
+    <textarea name="notes" id="notes" rows="3" class="p-3 border rounded w-full"></textarea>
+  </div>
+
+  <div class="flex gap-3 items-center">
+    <button id="submit-btn" type="submit" class="px-6 py-3 bg-[var(--primary)] text-white rounded-lg font-semibold shadow">
+      Reserve & Pay Later
+    </button>
+    <div id="spinner" class="hidden">
+      <svg class="w-6 h-6 animate-spin text-[var(--primary)]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"/>
+        <path d="M4 12a8 8 0 018-8v8H4z" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="text-sm text-slate-500 ml-auto">Secure storage — admin view available</div>
+  </div>
+</form>
+
+<script>
+  function redirectToWhatsApp(event) {
+    event.preventDefault(); // Prevent normal form submit
+
+    // Collect form data
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const ticketType = document.getElementById("ticketType").value;
+    const tickets = document.getElementById("tickets").value;
+    const notes = document.getElementById("notes").value;
+
+    // Your WhatsApp number (replace with your own, in international format without +)
+    const whatsappNumber = "917905804136"; 
+
+    // Create message
+    const message = `🎟️ Garba Night Ticket Reservation%0A
+    👤 Name: ${name}%0A
+    📧 Email: ${email}%0A
+    📱 Phone: ${phone}%0A
+    🎫 Ticket Type: ${ticketType}%0A
+    🔢 Number of Tickets: ${tickets}%0A
+    📝 Notes: ${notes}`;
+
+    // Redirect to WhatsApp
+    const url = `https://wa.me/${whatsappNumber}?text=${message}`;
+    window.location.href = url;
+  }
+</script>
+
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-6xl mx-auto px-6 py-12">
+      <h2 class="text-2xl font-bold mb-4">FAQ</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white p-4 rounded-lg shadow reveal">
+          <h4 class="font-semibold">Can I bring guests?</h4>
+          <p class="text-sm text-slate-600">Yes — buy extra tickets per person. Student tickets require ID on entry.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow reveal delay-1">
+          <h4 class="font-semibold">What should I wear?</h4>
+          <p class="text-sm text-slate-600">Traditional ethnic wear is encouraged. Comfortable shoes recommended for dancing.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow reveal delay-2">
+          <h4 class="font-semibold">Is there food available?</h4>
+          <p class="text-sm text-slate-600">Yes — local street-food stalls and refreshments will be available at paid counters.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow reveal delay-3">
+          <h4 class="font-semibold">What about safety?</h4>
+          <p class="text-sm text-slate-600">Security, crowd-control volunteers, and first aid will be present. Follow directions of volunteers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="py-12 bg-gradient-to-b from-white to-slate-50">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-2xl font-bold mb-6">Gallery</h2>
+        <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+          <img src="https://i.pinimg.com/236x/7d/bc/e4/7dbce409ad17a7f7c2fc51129fbedca9.jpg">
+          <img src="https://i.pinimg.com/236x/3b/22/d0/3b22d08b7f457e4b6b19bcfd8adac6cd.jpg">
+          <img src="https://i.pinimg.com/236x/9b/a7/c0/9ba7c0424df48a05debeb7115a2c35d3.jpg">
+          <img src="https://i.pinimg.com/236x/ea/6f/46/ea6f46c3904a0bef3923f239dc0125ea.jpg">
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[var(--primary)] text-white py-8">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <div class="font-semibold">EventHorizon • Garba Night 2025</div>
+        <div class="text-sm mt-2">Contact: culture@university.edu — Volunteers welcome</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Firebase + JS -->
+  <script type="module">
+    // ---------------------------
+    // 1) CONFIG: Replace with your Firebase config
+    // ---------------------------
+    const FIREBASE_CONFIG = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_AUTH_DOMAIN",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_STORAGE_BUCKET",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    // ---------------------------
+    // 2) Imports
+    // ---------------------------
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ---------------------------
+    // 3) Init Firebase
+    // ---------------------------
+    let app, auth, db;
+    try {
+      app = initializeApp(FIREBASE_CONFIG);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      // Try anonymous sign-in (for client-side write)
+      signInAnonymously(auth).catch(e => console.warn("Anonymous auth failed:", e));
+    } catch (e) {
+      console.error("Firebase init error:", e);
+    }
+
+    // ---------------------------
+    // 4) Countdown timer (replace eventDate as needed)
+    // ---------------------------
+    // Event datetime MUST be in local timezone context. Update if required.
+    const eventDate = new Date("2025-11-08T19:00:00+05:30"); // Nov 8, 2025 7:00 PM IST (example)
+    document.getElementById("event-date").textContent = eventDate.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+
+    function updateCountdown(){
+      const now = new Date();
+      const diff = Math.max(0, eventDate - now);
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor(diff / (1000*60*60)) % 24;
+      const minutes = Math.floor(diff / (1000*60)) % 60;
+      const seconds = Math.floor(diff / 1000) % 60;
+      document.getElementById("countdown").textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ---------------------------
+    // 5) Reveal on scroll
+    // ---------------------------
+    const revealEls = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => obs.observe(el));
+
+    // ---------------------------
+    // 6) Mobile menu
+    // ---------------------------
+    document.getElementById('mobile-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // ---------------------------
+    // 7) Form handling + Firestore write
+    // ---------------------------
+    const form = document.getElementById('garba-form');
+    const msg = document.getElementById('form-message');
+    const spinner = document.getElementById('spinner');
+
+    function showMessage(text, kind='info'){
+      msg.className = 'p-3 rounded-md text-center';
+      if (kind === 'success') msg.classList.add('bg-green-100','text-green-800');
+      else if (kind === 'error') msg.classList.add('bg-red-100','text-red-800');
+      else msg.classList.add('bg-yellow-100','text-yellow-800');
+      msg.textContent = text;
+      msg.classList.remove('hidden');
+      setTimeout(()=> msg.classList.add('hidden'), 8000);
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim(),
+        ticketType: form.ticketType.value,
+        tickets: Number(form.tickets.value) || 1,
+        notes: form.notes.value.trim(),
+        timestamp: new Date().toISOString()
+      };
+
+      // Basic validation
+      if (!data.name || !data.email || !data.phone || !data.ticketType) {
+        showMessage('Please fill required fields.', 'error');
+        return;
+      }
+      spinner.classList.remove('hidden');
+
+      try {
+        if (!db) throw new Error('Firestore not initialized. Please configure FIREBASE_CONFIG.');
+        await addDoc(collection(db, 'garbanight_registrations'), data);
+        showMessage('✅ Registration saved! You will receive confirmation via email (if provided).', 'success');
+        form.reset();
+      } catch (err) {
+        console.error('Save failed:', err);
+        showMessage('Failed to save registration. Check console and Firebase config.', 'error');
+      } finally {
+        spinner.classList.add('hidden');
+      }
+    });
+
+    // Optional: simple phone input normalization (only digits)
+    document.getElementById('phone').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/[^\d+]/g, '');
+    });
+  </script>
+</body>
+</html>
